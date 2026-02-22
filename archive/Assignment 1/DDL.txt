@@ -1,0 +1,17 @@
+CREATE TABLE Doctor (
+  DoctorID INT PRIMARY KEY,
+  Name VARCHAR(100), Specialty VARCHAR(50), Phone VARCHAR(20),
+  DeptID INT REFERENCES Department(DeptID)
+);
+
+CREATE TABLE Patient (
+  PatientID INT PRIMARY KEY,
+  Name VARCHAR(100), DOB DATE, Address VARCHAR(200), Phone VARCHAR(20)
+);
+
+CREATE TABLE Appointment (
+  ApptID INT PRIMARY KEY,
+  Date DATE, Time TIME,
+  DoctorID INT REFERENCES Doctor(DoctorID),
+  PatientID INT REFERENCES Patient(PatientID)
+);

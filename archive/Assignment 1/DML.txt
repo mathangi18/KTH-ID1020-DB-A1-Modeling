@@ -1,0 +1,4 @@
+INSERT INTO Patient VALUES (201, 'Anita Rao', '1985-04-22', '123 Street', '555-5678');
+SELECT D.Name, COUNT(A.ApptID) 
+FROM Doctor D LEFT JOIN Appointment A ON D.DoctorID=A.DoctorID
+GROUP BY D.Name;
